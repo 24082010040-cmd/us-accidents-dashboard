@@ -1,0 +1,6 @@
+accident_id,year,severity,is_severe
+A-min,-2147483648,1,0
+A-max,2147483647,4,1
+A-int-overflow,2147483648,2,0
+A-smallint-overflow,2020,32768,32768
+A-fraction,2020.5,2.5,1.5

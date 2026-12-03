@@ -1,0 +1,319 @@
+{
+  "records": [
+    {
+      "recordNumber": 1,
+      "values": {
+        "accident_id": "A-1",
+        "start_time": "2020-02-29 12:00:00.123457",
+        "end_time": "2020-02-29 13:00:00",
+        "year": 2020,
+        "month": 2,
+        "month_name": "February",
+        "hour": 12,
+        "day_name": "Saturday",
+        "time_category": "Afternoon",
+        "state": "CA",
+        "city": "Los Angeles, \"Downtown\"",
+        "start_lat": 34.05,
+        "start_lng": -118.25,
+        "severity": 2,
+        "severity_category": "Moderate",
+        "is_severe": 0,
+        "weather_condition": "Rain, light",
+        "temperature": 18.5,
+        "wind_speed": 5,
+        "pressure": 1012,
+        "visibility": 10,
+        "precipitation": 0.2,
+        "duration_minutes": 60,
+        "duration_minutes_clean": 59.5,
+        "duration_flag": true,
+        "duration_flag_extreme": false
+      },
+      "errors": [],
+      "warnings": [],
+      "normalizations": [
+        {
+          "recordNumber": 1,
+          "column": "start_time",
+          "sourceHeader": "start_time",
+          "rawValue": "2020-02-29 12:00:00.1234567",
+          "normalizedValue": "2020-02-29 12:00:00.123457",
+          "code": "timestamp_precision_rounded"
+        }
+      ]
+    },
+    {
+      "recordNumber": 2,
+      "values": {
+        "accident_id": "A-2",
+        "start_time": "2020-02-29 12:00:00.123456",
+        "end_time": null,
+        "year": 2019,
+        "month": 3,
+        "month_name": null,
+        "hour": 13,
+        "day_name": null,
+        "time_category": null,
+        "state": null,
+        "city": null,
+        "start_lat": null,
+        "start_lng": null,
+        "severity": null,
+        "severity_category": null,
+        "is_severe": null,
+        "weather_condition": null,
+        "temperature": null,
+        "wind_speed": null,
+        "pressure": null,
+        "visibility": null,
+        "precipitation": null,
+        "duration_minutes": null,
+        "duration_minutes_clean": null,
+        "duration_flag": null,
+        "duration_flag_extreme": null
+      },
+      "errors": [],
+      "warnings": [
+        {
+          "recordNumber": 2,
+          "column": "year",
+          "sourceHeader": "year",
+          "rawValue": "2019",
+          "code": "start_year_mismatch",
+          "message": "year (2019) does not match year in start_time (2020)."
+        },
+        {
+          "recordNumber": 2,
+          "column": "month",
+          "sourceHeader": "month",
+          "rawValue": "3",
+          "code": "start_month_mismatch",
+          "message": "month (3) does not match month in start_time (2)."
+        },
+        {
+          "recordNumber": 2,
+          "column": "hour",
+          "sourceHeader": "hour",
+          "rawValue": "13",
+          "code": "start_hour_mismatch",
+          "message": "hour (13) does not match hour in start_time (12)."
+        }
+      ],
+      "normalizations": [
+        {
+          "recordNumber": 2,
+          "column": "start_time",
+          "sourceHeader": "start_time",
+          "rawValue": "2020-02-29 12:00:00.123456000",
+          "normalizedValue": "2020-02-29 12:00:00.123456",
+          "code": "timestamp_precision_rounded"
+        }
+      ]
+    },
+    {
+      "recordNumber": 3,
+      "values": {
+        "accident_id": "A-3",
+        "start_time": "2020-02-29 12:00:00",
+        "end_time": "2020-02-29 11:00:00",
+        "year": 2020,
+        "month": 13,
+        "month_name": "March",
+        "hour": 24,
+        "day_name": "Saturday",
+        "time_category": "Afternoon",
+        "state": "CAL",
+        "city": "Test City",
+        "start_lat": 91,
+        "start_lng": -181,
+        "severity": 5,
+        "severity_category": "Severe",
+        "is_severe": 2,
+        "weather_condition": "Sunny",
+        "pressure": 1000,
+        "visibility": -1,
+        "precipitation": 0,
+        "duration_minutes": -5,
+        "duration_minutes_clean": null,
+        "duration_flag_extreme": false
+      },
+      "errors": [
+        {
+          "recordNumber": 3,
+          "column": "month",
+          "sourceHeader": "month",
+          "rawValue": "13",
+          "code": "month_out_of_range",
+          "message": "Month must be between 1 and 12."
+        },
+        {
+          "recordNumber": 3,
+          "column": "hour",
+          "sourceHeader": "hour",
+          "rawValue": "24",
+          "code": "hour_out_of_range",
+          "message": "Hour must be between 0 and 23."
+        },
+        {
+          "recordNumber": 3,
+          "column": "start_lat",
+          "sourceHeader": "start_lat",
+          "rawValue": "91",
+          "code": "latitude_out_of_range",
+          "message": "Latitude must be between -90 and 90."
+        },
+        {
+          "recordNumber": 3,
+          "column": "start_lng",
+          "sourceHeader": "start_lng",
+          "rawValue": "-181",
+          "code": "longitude_out_of_range",
+          "message": "Longitude must be between -180 and 180."
+        },
+        {
+          "recordNumber": 3,
+          "column": "severity",
+          "sourceHeader": "severity",
+          "rawValue": "5",
+          "code": "severity_out_of_range",
+          "message": "Severity must be between 1 and 4."
+        },
+        {
+          "recordNumber": 3,
+          "column": "is_severe",
+          "sourceHeader": "is_severe",
+          "rawValue": "2",
+          "code": "is_severe_out_of_range",
+          "message": "is_severe must be 0 or 1."
+        },
+        {
+          "recordNumber": 3,
+          "column": "temperature",
+          "sourceHeader": "temperature",
+          "rawValue": "bad",
+          "code": "number_invalid",
+          "message": "Value is not a valid decimal number."
+        },
+        {
+          "recordNumber": 3,
+          "column": "wind_speed",
+          "sourceHeader": "wind_speed",
+          "rawValue": "Infinity",
+          "code": "number_non_finite",
+          "message": "NaN and Infinity are not accepted."
+        },
+        {
+          "recordNumber": 3,
+          "column": "duration_flag",
+          "sourceHeader": "duration_flag",
+          "rawValue": "yes",
+          "code": "boolean_invalid",
+          "message": "Use true, false, 1, or 0 for a boolean value."
+        },
+        {
+          "recordNumber": 3,
+          "column": "end_time",
+          "sourceHeader": "end_time",
+          "rawValue": "2020-02-29 11:00:00",
+          "code": "end_before_start",
+          "message": "end_time is earlier than start_time."
+        }
+      ],
+      "warnings": [
+        {
+          "recordNumber": 3,
+          "column": "month",
+          "sourceHeader": "month",
+          "rawValue": "13",
+          "code": "start_month_mismatch",
+          "message": "month (13) does not match month in start_time (2)."
+        },
+        {
+          "recordNumber": 3,
+          "column": "hour",
+          "sourceHeader": "hour",
+          "rawValue": "24",
+          "code": "start_hour_mismatch",
+          "message": "hour (24) does not match hour in start_time (12)."
+        }
+      ],
+      "normalizations": []
+    },
+    {
+      "recordNumber": 4,
+      "values": {
+        "accident_id": "A-4",
+        "end_time": null,
+        "year": 2021,
+        "month": 2,
+        "month_name": "February",
+        "hour": 12,
+        "day_name": "Monday",
+        "time_category": "Afternoon",
+        "state": "CA",
+        "city": "Test City",
+        "start_lat": 0,
+        "start_lng": 0,
+        "severity": 1,
+        "severity_category": "Low",
+        "is_severe": 0,
+        "weather_condition": "Clear",
+        "temperature": 0,
+        "wind_speed": 0,
+        "pressure": 1000,
+        "visibility": 1,
+        "precipitation": 0,
+        "duration_minutes": 0,
+        "duration_minutes_clean": 0,
+        "duration_flag": false,
+        "duration_flag_extreme": false
+      },
+      "errors": [
+        {
+          "recordNumber": 4,
+          "column": "start_time",
+          "sourceHeader": "start_time",
+          "rawValue": "2021-02-29 12:00:00",
+          "code": "timestamp_invalid",
+          "message": "Use an unambiguous local timestamp such as YYYY-MM-DD HH:mm:ss, without a timezone."
+        }
+      ],
+      "warnings": [],
+      "normalizations": []
+    }
+  ],
+  "summary": {
+    "totalRecords": 4,
+    "successfulRecords": 2,
+    "recordsWithErrors": 2,
+    "recordsWithWarnings": 2,
+    "convertedValueCount": 77,
+    "nullValueCount": 23,
+    "errorTypes": [
+      { "code": "month_out_of_range", "label": "Month outside 1 to 12", "count": 1 },
+      { "code": "hour_out_of_range", "label": "Hour outside 0 to 23", "count": 1 },
+      { "code": "latitude_out_of_range", "label": "Latitude outside -90 to 90", "count": 1 },
+      { "code": "longitude_out_of_range", "label": "Longitude outside -180 to 180", "count": 1 },
+      { "code": "severity_out_of_range", "label": "Severity outside 1 to 4", "count": 1 },
+      { "code": "is_severe_out_of_range", "label": "is_severe outside 0 or 1", "count": 1 },
+      { "code": "number_invalid", "label": "Invalid number", "count": 1 },
+      { "code": "number_non_finite", "label": "Non-finite number", "count": 1 },
+      { "code": "boolean_invalid", "label": "Invalid boolean", "count": 1 },
+      { "code": "end_before_start", "label": "end_time is earlier than start_time", "count": 1 },
+      { "code": "timestamp_invalid", "label": "Invalid or ambiguous local timestamp", "count": 1 }
+    ],
+    "warningTypes": [
+      { "code": "start_year_mismatch", "label": "year does not match start_time", "count": 1 },
+      { "code": "start_month_mismatch", "label": "month does not match start_time", "count": 2 },
+      { "code": "start_hour_mismatch", "label": "hour does not match start_time", "count": 2 }
+    ],
+    "normalizationTypes": [
+      {
+        "code": "timestamp_precision_rounded",
+        "label": "Timestamp precision rounded to microseconds",
+        "count": 2
+      }
+    ]
+  }
+}
